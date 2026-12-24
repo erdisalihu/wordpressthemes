@@ -1,0 +1,46 @@
+/*
+Theme Name: AutoDrive
+Theme URI: https://example.com/autodrive
+Author: Your Name
+Description: Tema WordPress për prezantimin dhe kërkimin e veturave.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+Text Domain: autodrive
+*/
+:root{--ad-bg:#0b111a;--ad-panel:#121c29;--ad-red:#e21d2b;--ad-text:#f5f7fa;--ad-muted:#aeb8c5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ad-bg);color:var(--ad-text);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none} a:hover{color:var(--ad-red)}
+.site-header{background:#080d14;border-bottom:1px solid #263242}
+.topbar{font-size:.85rem;color:var(--ad-muted);padding:.55rem 0;border-bottom:1px solid #202b39}
+.navbar-brand{font-size:1.7rem;font-weight:800;letter-spacing:-1px}
+.navbar-brand span{color:var(--ad-red)}
+.navbar .nav-link{color:#f5f7fa!important;font-weight:600;padding:.9rem 1rem!important}
+.navbar .nav-link:hover,.navbar .current-menu-item>.nav-link{background:var(--ad-red);border-radius:4px}
+.navbar-toggler{border-color:#697586}.navbar-toggler-icon{filter:invert(1)}
+.btn-ad{background:var(--ad-red);color:white;border:0;padding:.75rem 1.15rem;font-weight:700;border-radius:5px}
+.btn-ad:hover{background:#bd1521;color:white}
+.hero{min-height:480px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(5,10,17,.96),rgba(5,10,17,.48)),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero h1{font-size:clamp(2.5rem,5vw,4.6rem);font-weight:900;line-height:1.02}
+.hero h1 span,.eyebrow{color:var(--ad-red)}
+.panel,.car-card,.widget{background:var(--ad-panel);border:1px solid #263242;border-radius:9px}
+.panel{padding:1.25rem}
+.section-title{font-weight:800;margin-bottom:1.3rem}
+.car-card{overflow:hidden;height:100%;transition:transform .2s}
+.car-card:hover{transform:translateY(-4px)}
+.car-card img{width:100%;height:210px;object-fit:cover}
+.car-card-body{padding:1rem}
+.car-price{color:var(--ad-red);font-size:1.2rem;font-weight:800}
+.form-control,.form-select{background:#202b39;color:white;border-color:#344255}
+.form-control:focus,.form-select:focus{background:#202b39;color:white;border-color:var(--ad-red);box-shadow:0 0 0 .2rem rgba(226,29,43,.15)}
+.form-control::placeholder{color:#aeb8c5}
+.site-main{padding:3rem 0}
+.widget{padding:1.2rem;margin-bottom:1.2rem}
+.widget-title{font-size:1.1rem;font-weight:800;margin-bottom:1rem}
+.site-footer{background:#070b11;border-top:1px solid #263242;color:var(--ad-muted);padding:2rem 0;margin-top:3rem}
+.entry-content{line-height:1.8;color:#d8dee7}
+.entry-content a{color:#ff5360}
+@media(max-width:767px){.hero{min-height:420px}.hero .lead{font-size:1rem}.car-card img{height:190px}}

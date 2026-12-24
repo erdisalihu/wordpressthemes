@@ -1,0 +1,348 @@
+
+<?php
+/*
+Template Name: AutoDrive - Vetura
+*/
+get_header();
+
+$args = array(
+    'post_type'      => 'vetura',
+    'post_status'    => 'publish',
+    'posts_per_page' => 12
+);
+
+$veturat = new WP_Query($args);
+?>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    background: #0c1119;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.vetura-page {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 18px;
+}
+
+.vetura-hero {
+    background:
+    linear-gradient(90deg, #080d16 20%, transparent),
+    url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1600&q=85');
+    background-size: cover;
+    background-position: center;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    padding: 45px;
+    border-radius: 12px;
+}
+
+.vetura-hero h1 {
+    font-size: 48px;
+    font-weight: 900;
+}
+
+.vetura-hero span {
+    color: #e51d2a;
+}
+
+.vetura-hero p {
+    color: #ddd;
+}
+
+.vetura-search {
+    background: #151f2b;
+    padding: 22px;
+    border: 1px solid #293646;
+    border-radius: 10px;
+    margin: 28px 0;
+}
+
+.vetura-search input {
+    background: #202c3a;
+    color: white;
+    border: 1px solid #344457;
+    padding: 13px;
+}
+
+.vetura-search input::placeholder {
+    color: #bbb;
+}
+
+.red-btn {
+    background: #e51d2a;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.red-btn:hover {
+    background: #bd101c;
+    color: white;
+}
+
+.section-title {
+    border-left: 5px solid #e51d2a;
+    padding-left: 12px;
+    font-weight: bold;
+    margin-bottom: 22px;
+}
+
+.car-card {
+    background: #151f2b;
+    border: 1px solid #293646;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 100%;
+    transition: .3s;
+}
+
+.car-card:hover {
+    transform: translateY(-5px);
+    border-color: #e51d2a;
+}
+
+.car-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.car-info {
+    padding: 18px;
+}
+
+.car-info h3 {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.car-info p {
+    color: #b9c4d1;
+}
+
+.car-info a {
+    text-decoration: none;
+}
+
+.car-tag {
+    color: #e51d2a;
+    font-weight: bold;
+}
+
+.sidebar-box {
+    background: #151f2b;
+    border: 1px solid #293646;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.sidebar-box h3 {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.sidebar-box p {
+    color: #bbb;
+}
+
+@media(max-width: 768px) {
+    .vetura-hero {
+        padding: 25px;
+    }
+
+    .vetura-hero h1 {
+        font-size: 34px;
+    }
+}
+</style>
+
+<main class="vetura-page">
+
+    <!-- HERO -->
+    <section class="vetura-hero">
+        <div>
+            <span class="car-tag">AUTODRIVE SHOWROOM</span>
+
+            <h1>
+                Gjej veturën<br>
+                <span>tënde ideale.</span>
+            </h1>
+
+            <p>
+                Shfleto ofertat, krahaso modelet dhe
+                gjej veturën që të përshtatet.
+            </p>
+
+            <a href="#lista" class="red-btn">
+                Shiko veturat →
+            </a>
+        </div>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="vetura-search">
+        <h2 class="fw-bold mb-3">Kërko veturën</h2>
+
+        <form id="carSearch" class="row g-3">
+            <div class="col-md-9">
+                <input
+                    type="search"
+                    id="searchInput"
+                    class="form-control"
+                    placeholder="Shkruaj markën ose modelin..."
+                >
+            </div>
+
+            <div class="col-md-3">
+                <button class="red-btn w-100" type="submit">
+                    Kërko tani
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- LISTA -->
+    <div class="row g-4" id="lista">
+
+        <!-- SIDEBAR -->
+        <aside class="col-lg-3">
+
+            <div class="sidebar-box">
+                <h3>Filtro veturat</h3>
+
+                <p>Gjej veturën tënde sipas markës.</p>
+
+                <ul class="list-unstyled">
+                    <li class="mb-2">BMW</li>
+                    <li class="mb-2">Audi</li>
+                    <li class="mb-2">Mercedes</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-box">
+                <h3>Na kontakto</h3>
+
+                <p>Ke pyetje rreth ndonjë veture?</p>
+
+                <a href="<?php echo esc_url(home_url('/kontakt/')); ?>"
+                   class="red-btn">
+                    Kontakto →
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- CARS -->
+        <section class="col-lg-9">
+
+            <h2 class="section-title">Veturat e fundit</h2>
+
+            <div class="row g-4">
+
+            <?php if ($veturat->have_posts()) : ?>
+
+                <?php while ($veturat->have_posts()) :
+                    $veturat->the_post(); ?>
+
+                    <div class="col-md-6 car-item">
+
+                        <article class="car-card">
+
+                            <a href="<?php the_permalink(); ?>">
+
+                                <?php if (has_post_thumbnail()) :
+                                    the_post_thumbnail('large');
+                                else : ?>
+
+                                    <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80"
+                                         alt="Vetura">
+
+                                <?php endif; ?>
+
+                            </a>
+
+                            <div class="car-info">
+
+                                <span class="car-tag">
+                                    AUTODRIVE
+                                </span>
+
+                                <h3 class="mt-2">
+                                    <?php the_title(); ?>
+                                </h3>
+
+                                <p>
+                                    <?php echo esc_html(
+                                        wp_trim_words(get_the_excerpt(), 15)
+                                    ); ?>
+                                </p>
+
+                                <a href="<?php the_permalink(); ?>"
+                                   class="red-btn">
+                                    Shiko detajet →
+                                </a>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                <?php endwhile; ?>
+
+                <?php wp_reset_postdata(); ?>
+
+            <?php else : ?>
+
+                <div class="col-12">
+                    <div class="sidebar-box">
+                        <h3>Ende nuk ka vetura.</h3>
+
+                        <p>
+                         
+                        </p>
+                    </div>
+                </div>
+
+            <?php endif; ?>
+
+            </div>
+        </section>
+
+    </div>
+
+</main>
+
+<script>
+document.getElementById('carSearch')
+.addEventListener('submit', function(e) {
+
+    e.preventDefault();
+
+    let search = document.getElementById('searchInput')
+        .value.toLowerCase();
+
+    document.querySelectorAll('.car-item')
+    .forEach(function(car) {
+
+        let name = car.innerText.toLowerCase();
+
+        car.style.display =
+            name.includes(search) ? '' : 'none';
+
+    });
+
+});
+</script>
+
+<?php get_footer(); ?>

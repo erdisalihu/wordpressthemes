@@ -1,0 +1,3 @@
+<?php get_header(); ?><main class="container site-main"><div class="row"><div class="col-lg-8">
+<?php if(have_posts()): while(have_posts()):the_post(); ?><article class="panel mb-4"><?php if(has_post_thumbnail()) the_post_thumbnail('large',array('class'=>'img-fluid rounded mb-3')); ?><h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2><div class="entry-content"><?php the_excerpt(); ?></div></article><?php endwhile; the_posts_pagination(); else: ?><p>Nuk u gjet asnjë përmbajtje.</p><?php endif; ?>
+</div><aside class="col-lg-4"><?php get_sidebar(); ?></aside></div></main><?php get_footer(); ?>

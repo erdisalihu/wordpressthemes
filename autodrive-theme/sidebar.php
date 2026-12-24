@@ -1,0 +1,1 @@
+<?php if(is_active_sidebar('main-sidebar')): dynamic_sidebar('main-sidebar'); else: ?><section class="widget"><h3 class="widget-title">Rreth AutoDrive</h3><p class="mb-0">Shto widget-e nga Appearance → Widgets për të personalizuar këtë sidebar.</p></section><?php endif; ?>

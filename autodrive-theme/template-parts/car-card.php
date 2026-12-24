@@ -1,0 +1,3 @@
+<div class="col-sm-6 col-xl-4"><article class="car-card">
+<a href="<?php the_permalink(); ?>"><?php if(has_post_thumbnail()):the_post_thumbnail('large');else: ?><div style="height:210px;background:#202b39" class="d-flex align-items-center justify-content-center">Pa fotografi</div><?php endif; ?></a>
+<div class="car-card-body"><h3 class="h5"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3><div class="car-price"><?php echo esc_html(get_post_meta(get_the_ID(),'_ad_price',true)); ?></div><a class="btn-ad d-inline-block mt-3" href="<?php the_permalink(); ?>">Detajet →</a></div></article></div>
